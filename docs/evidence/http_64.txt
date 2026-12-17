@@ -1,0 +1,194 @@
+
+01 GET /movies?page=1&limit=20 -> 200
+{'has_more': True, 'limit': 20, 'movies': [{'avg_rating': 4.5, 'director': '弗兰克·德拉邦特', 'id': 1, 'rating_count': 2, 'release_year': 1994, 'title': '肖申克的救赎'}, {'avg_rating': 5.0, 'director': '陈凯歌', 'id': 2, 'rating_count': 1, 'release_year': 1993, 'title': '霸王别姬'}, {'avg_rating': 0.0, 'director': '詹姆斯·卡梅隆', 'id': 3, 'rating_count': 0, 'release_year': 1997, 'title': '泰坦尼克号'}, {'avg_rating': 0.0, 'director': '罗伯特·泽米吉斯', 'id': 4, 'rating_count': 0, 'release_year': 1994, 'title': '阿甘正传'}, {'avg_rating': 4.0, 'director': '宫崎骏', 'id': 5, 'rating_count': 1, 'release_year': 2001, 'title': '千与千寻'}, {'avg_rating': 3.0, 'director': '克里斯托弗·诺兰', 'id': 6, 'rating_count': 1, 'release_year': 2014, 'title': '星际穿越'}, {'avg_rating': 0.0, 'director': '罗伯托·贝尼尼', 'id': 7, 'rating_count': 0, 'release_year': 1997, 'title': '美丽人生'}, {'avg_rating': 0.0, 'director': '吕克·贝松', 'id': 8, 'rating_count': 0, 'release_year': 1994, 'title': '这个杀手不太冷'}, {'avg_rating': 0.0, 'director': '克里斯托弗·诺兰', 'id': 9, 'rating_count': 0, 'release_year': 2010, 'title': '盗梦空间'}, {'avg_rating': 0.0, 'director': '史蒂文·斯皮尔伯格', 'id': 10, 'rating_count': 0, 'release_year': 1993, 'title': '辛德勒的名单'}, {'avg_rating': 0.0, 'director': '彼得·威尔', 'id': 11, 'rating_count': 0, 'release_year': 1998, 'title': '楚门的世界'}, {'avg_rating': 0.0, 'director': '拉斯·霍尔斯道姆', 'id': 12, 'rating_count': 0, 'release_year': 2009, 'title': '忠犬八公的故事'}, {'avg_rating': 0.0, 'director': '拉库马·希拉尼', 'id': 13, 'rating_count': 0, 'release_year': 2009, 'title': '三傻大闹宝莱坞'}, {'avg_rating': 0.0, 'director': '朱塞佩·托纳多雷', 'id': 14, 'rating_count': 0, 'release_year': 1998, 'title': '海上钢琴师'}, {'avg_rating': 0.0, 'director': '安德鲁·斯坦顿', 'id': 15, 'rating_count': 0, 'release_year': 2008, 'title': '机器人总动员'}, {'avg_rating': 0.0, 'director': '刘伟强/麦兆辉', 'id': 16, 'rating_count': 0, 'release_year': 2002, 'title': '无间道'}, {'avg_rating': 0.0, 'director': '拜伦·霍华德', 'id': 17, 'rating_count': 0, 'release_year': 2016, 'title': '疯狂动物城'}, {'avg_rating': 0.0, 'director': '刘镇伟', 'id': 18, 'rating_count': 0, 'release_year': 1995, 'title': '大话西游之大圣娶亲'}, {'avg_rating': 0.0, 'director': '克里斯托夫·巴拉蒂', 'id': 19, 'rating_count': 0, 'release_year': 2004, 'title': '放牛班的春天'}, {'avg_rating': 0.0, 'director': '弗朗西斯·福特·科波拉', 'id': 20, 'rating_count': 0, 'release_year': 1972, 'title': '教父'}], 'page': 1}
+
+02 GET /movies?page=2&limit=20 -> 200
+{'has_more': True, 'limit': 20, 'movies': [{'avg_rating': 0.0, 'director': '比利·怀尔德', 'id': 21, 'rating_count': 0, 'release_year': 1957, 'title': '控方证人'}, {'avg_rating': 0.0, 'director': '李·昂克里奇/阿德里安·莫利纳', 'id': 22, 'rating_count': 0, 'release_year': 2017, 'title': '寻梦环游记'}, {'avg_rating': 0.0, 'director': '黄东赫', 'id': 23, 'rating_count': 0, 'release_year': 2011, 'title': '熔炉'}, {'avg_rating': 0.0, 'director': '奥利维埃·纳卡什/埃里克·托莱达诺', 'id': 24, 'rating_count': 0, 'release_year': 2011, 'title': '触不可及'}, {'avg_rating': 0.0, 'director': '加布里埃莱·穆奇诺', 'id': 25, 'rating_count': 0, 'release_year': 2006, 'title': '当幸福来敲门'}, {'avg_rating': 5.0, 'director': '宫崎骏', 'id': 26, 'rating_count': 1, 'release_year': 1988, 'title': '龙猫'}, {'avg_rating': 0.0, 'director': '贝纳尔多·贝托鲁奇', 'id': 27, 'rating_count': 0, 'release_year': 1987, 'title': '末代皇帝'}, {'avg_rating': 0.0, 'director': '克里斯托弗·诺兰', 'id': 28, 'rating_count': 0, 'release_year': 2008, 'title': '蝙蝠侠：黑暗骑士'}, {'avg_rating': 0.0, 'director': '张艺谋', 'id': 29, 'rating_count': 0, 'release_year': 1994, 'title': '活着'}, {'avg_rating': 0.0, 'director': '彼得·杰克逊', 'id': 30, 'rating_count': 0, 'release_year': 2003, 'title': '指环王3：王者无敌'}, {'avg_rating': 0.0, 'director': '维克多·弗莱明', 'id': 31, 'rating_count': 0, 'release_year': 1939, 'title': '乱世佳人'}, {'avg_rating': 0.0, 'director': '李濬益', 'id': 32, 'rating_count': 0, 'release_year': 2013, 'title': '素媛'}, {'avg_rating': 0.0, 'director': '彼特·道格特/鲍勃·彼德森', 'id': 33, 'rating_count': 0, 'release_year': 2009, 'title': '飞屋环游记'}, {'avg_rating': 0.0, 'director': '涅提·蒂瓦里', 'id': 34, 'rating_count': 0, 'release_year': 2016, 'title': '摔跤吧！爸爸'}, {'avg_rating': 0.0, 'director': '文牧野', 'id': 35, 'rating_count': 0, 'release_year': 2018, 'title': '我不是药神'}, {'avg_rating': 4.0, 'director': '西德尼·吕美特', 'id': 36, 'rating_count': 1, 'release_year': 1957, 'title': '十二怒汉'}, {'avg_rating': 0.0, 'director': '宫崎骏', 'id': 37, 'rating_count': 0, 'release_year': 2004, 'title': '哈尔的移动城堡'}, {'avg_rating': 0.0, 'director': '李安', 'id': 38, 'rating_count': 0, 'release_year': 2012, 'title': '少年派的奇幻漂流'}, {'avg_rating': 0.0, 'director': '姜文', 'id': 39, 'rating_count': 0, 'release_year': 2000, 'title': '鬼子来了'}, {'avg_rating': 0.0, 'director': '刘镇伟', 'id': 40, 'rating_count': 0, 'release_year': 1995, 'title': '大话西游之月光宝盒'}], 'page': 2}
+
+03 GET /movies?page=3&limit=20 -> 200
+{'has_more': False, 'limit': 20, 'movies': [{'avg_rating': 0.0, 'director': '宫崎骏', 'id': 41, 'rating_count': 0, 'release_year': 1986, 'title': '天空之城'}, {'avg_rating': 0.0, 'director': '罗曼·波兰斯基', 'id': 42, 'rating_count': 0, 'release_year': 2002, 'title': '钢琴家'}, {'avg_rating': 0.0, 'director': '马丁·布莱斯特', 'id': 43, 'rating_count': 0, 'release_year': 1992, 'title': '闻香识女人'}, {'avg_rating': 0.0, 'director': '姜文', 'id': 44, 'rating_count': 0, 'release_year': 2010, 'title': '让子弹飞'}, {'avg_rating': 0.0, 'director': '朱塞佩·托纳多雷', 'id': 45, 'rating_count': 0, 'release_year': 1988, 'title': '天堂电影院'}, {'avg_rating': 0.0, 'director': '威廉·惠勒', 'id': 46, 'rating_count': 0, 'release_year': 1953, 'title': '罗马假日'}, {'avg_rating': 0.0, 'director': '阿兰·葛斯彭纳', 'id': 47, 'rating_count': 0, 'release_year': 2015, 'title': '海蒂和爷爷'}, {'avg_rating': 0.0, 'director': '拉娜·沃卓斯基/莉莉·沃卓斯基', 'id': 48, 'rating_count': 0, 'release_year': 1999, 'title': '黑客帝国'}, {'avg_rating': 0.0, 'director': '彼得·法雷里', 'id': 49, 'rating_count': 0, 'release_year': 2018, 'title': '绿皮书'}, {'avg_rating': 5.0, 'director': '李安', 'id': 50, 'rating_count': 1, 'release_year': 1994, 'title': '饮食男女'}], 'page': 3}
+
+04 GET /movies?keyword=肖申克 -> 200
+{'has_more': False, 'limit': 20, 'movies': [{'avg_rating': 4.5, 'director': '弗兰克·德拉邦特', 'id': 1, 'rating_count': 2, 'release_year': 1994, 'title': '肖申克的救赎'}], 'page': 1}
+
+05 GET /movies?tag=犯罪 -> 200
+{'has_more': False, 'limit': 20, 'movies': [{'avg_rating': 4.5, 'director': '弗兰克·德拉邦特', 'id': 1, 'rating_count': 2, 'release_year': 1994, 'title': '肖申克的救赎'}, {'avg_rating': 0.0, 'director': '吕克·贝松', 'id': 8, 'rating_count': 0, 'release_year': 1994, 'title': '这个杀手不太冷'}, {'avg_rating': 0.0, 'director': '刘伟强/麦兆辉', 'id': 16, 'rating_count': 0, 'release_year': 2002, 'title': '无间道'}, {'avg_rating': 0.0, 'director': '弗朗西斯·福特·科波拉', 'id': 20, 'rating_count': 0, 'release_year': 1972, 'title': '教父'}, {'avg_rating': 0.0, 'director': '比利·怀尔德', 'id': 21, 'rating_count': 0, 'release_year': 1957, 'title': '控方证人'}, {'avg_rating': 0.0, 'director': '黄东赫', 'id': 23, 'rating_count': 0, 'release_year': 2011, 'title': '熔炉'}, {'avg_rating': 0.0, 'director': '克里斯托弗·诺兰', 'id': 28, 'rating_count': 0, 'release_year': 2008, 'title': '蝙蝠侠：黑暗骑士'}], 'page': 1}
+
+06 GET /movies?tag=犯罪&keyword=肖申克 -> 200
+{'has_more': False, 'limit': 20, 'movies': [{'avg_rating': 4.5, 'director': '弗兰克·德拉邦特', 'id': 1, 'rating_count': 2, 'release_year': 1994, 'title': '肖申克的救赎'}], 'page': 1}
+
+07 GET /movies/1 -> 200
+{'avg_rating': 4.5, 'director': '弗兰克·德拉邦特', 'id': 1, 'rating_count': 2, 'release_year': 1994, 'reviews': [{'content': '喜欢瑞德的旁白，像听老朋友讲故事。', 'created_at': '2026-12-16T23:18:36.659405+08:00', 'id': 2, 'like_count': 0, 'nickname': '晚场观众', 'rating': 4, 'user_id': 2}, {'content': '图书馆和屋顶的两场戏最难忘。', 'created_at': '2026-12-16T23:18:36.659405+08:00', 'id': 1, 'like_count': 0, 'nickname': '银幕笔记', 'rating': 5, 'user_id': 1}], 'source_score': 9.7, 'summary': '银行家安迪在狱中结识瑞德，用多年筹划为自己寻找出路。', 'tags': ['剧情', '犯罪'], 'title': '肖申克的救赎'}
+
+08 POST /register -> 201
+{'message': '注册成功', 'user_id': 4}
+
+09 POST /register -> 409
+{'error': '用户名已存在'}
+
+10 POST /login -> 401
+{'error': '用户名或密码错误'}
+
+11 POST /login -> 200
+{'message': '登录成功', 'token': '<已隐藏>'}
+
+12 POST /register -> 201
+{'message': '注册成功', 'user_id': 6}
+
+13 POST /register -> 409
+{'error': '用户名已存在'}
+
+14 POST /login -> 401
+{'error': '用户名或密码错误'}
+
+15 POST /login -> 200
+{'message': '登录成功', 'token': '<已隐藏>'}
+
+16 GET /me/records -> 401
+{'error': '请提供 Bearer 登录令牌'}
+
+17 POST /follows -> 201
+{'message': '关注成功'}
+
+18 POST /follows -> 409
+{'error': '你已经关注过该用户了'}
+
+19 POST /follows -> 400
+{'error': '不能关注自己'}
+
+20 GET /users/6/following -> 200
+{'following': [{'id': 4, 'nickname': '测试用户A'}]}
+
+21 GET /users/4/followers -> 200
+{'followers': [{'id': 6, 'nickname': '测试用户B'}]}
+
+22 GET /movies/1/rating_distribution -> 200
+{'avg_rating': 4.5, 'distribution': {'1': 0, '2': 0, '3': 0, '4': 1, '5': 1}, 'movie_id': 1, 'rating_count': 2}
+
+23 POST /reviews -> 401
+{'error': '请提供 Bearer 登录令牌'}
+
+24 POST /reviews -> 400
+{'error': '评分必须是 1 到 5 的整数'}
+
+25 POST /reviews -> 201
+{'message': '短评发表成功', 'review_id': 9}
+
+26 POST /reviews -> 409
+{'error': '你已经给这部电影打过分了，请勿重复评分'}
+
+27 GET /movies/1/rating_distribution -> 200
+{'avg_rating': 4.67, 'distribution': {'1': 0, '2': 0, '3': 0, '4': 1, '5': 2}, 'movie_id': 1, 'rating_count': 3}
+
+28 PUT /reviews/9 -> 403
+{'error': '只能操作自己的短评'}
+
+29 DELETE /reviews/9 -> 403
+{'error': '只能操作自己的短评'}
+
+30 PUT /reviews/9 -> 400
+{'error': '评分必须是 1 到 5 的整数'}
+
+31 PUT /reviews/9 -> 200
+{'message': '修改了短评', 'review_id': 9}
+
+32 GET /movies/1/rating_distribution -> 200
+{'avg_rating': 3.67, 'distribution': {'1': 0, '2': 1, '3': 0, '4': 1, '5': 1}, 'movie_id': 1, 'rating_count': 3}
+
+33 POST /likes -> 201
+{'message': '点赞成功'}
+
+34 POST /likes -> 409
+{'error': '你已经点赞过这条短评了'}
+
+35 GET /movies/1 -> 200
+{'avg_rating': 3.67, 'director': '弗兰克·德拉邦特', 'id': 1, 'rating_count': 3, 'release_year': 1994, 'reviews': [{'content': '修改后的短评', 'created_at': '2026-12-16T23:18:41.088053+08:00', 'id': 9, 'like_count': 1, 'nickname': '测试用户A', 'rating': 2, 'user_id': 4}, {'content': '喜欢瑞德的旁白，像听老朋友讲故事。', 'created_at': '2026-12-16T23:18:36.659405+08:00', 'id': 2, 'like_count': 0, 'nickname': '晚场观众', 'rating': 4, 'user_id': 2}, {'content': '图书馆和屋顶的两场戏最难忘。', 'created_at': '2026-12-16T23:18:36.659405+08:00', 'id': 1, 'like_count': 0, 'nickname': '银幕笔记', 'rating': 5, 'user_id': 1}], 'source_score': 9.7, 'summary': '银行家安迪在狱中结识瑞德，用多年筹划为自己寻找出路。', 'tags': ['剧情', '犯罪'], 'title': '肖申克的救赎'}
+
+36 DELETE /likes/9 -> 200
+{'message': '已取消点赞'}
+
+37 GET /movies/1 -> 200
+{'avg_rating': 3.67, 'director': '弗兰克·德拉邦特', 'id': 1, 'rating_count': 3, 'release_year': 1994, 'reviews': [{'content': '修改后的短评', 'created_at': '2026-12-16T23:18:41.088053+08:00', 'id': 9, 'like_count': 0, 'nickname': '测试用户A', 'rating': 2, 'user_id': 4}, {'content': '喜欢瑞德的旁白，像听老朋友讲故事。', 'created_at': '2026-12-16T23:18:36.659405+08:00', 'id': 2, 'like_count': 0, 'nickname': '晚场观众', 'rating': 4, 'user_id': 2}, {'content': '图书馆和屋顶的两场戏最难忘。', 'created_at': '2026-12-16T23:18:36.659405+08:00', 'id': 1, 'like_count': 0, 'nickname': '银幕笔记', 'rating': 5, 'user_id': 1}], 'source_score': 9.7, 'summary': '银行家安迪在狱中结识瑞德，用多年筹划为自己寻找出路。', 'tags': ['剧情', '犯罪'], 'title': '肖申克的救赎'}
+
+38 PUT /movies/1/status -> 400
+{'error': '状态必须为想看、在看或看过'}
+
+39 PUT /movies/1/status -> 200
+{'movie_id': 1, 'status': '想看'}
+
+40 PUT /movies/1/status -> 200
+{'movie_id': 1, 'status': '在看'}
+
+41 PUT /movies/1/status -> 200
+{'movie_id': 1, 'status': '看过'}
+
+42 POST /lists -> 201
+{'list_id': 1, 'message': '片单创建成功'}
+
+43 POST /lists/1/items -> 403
+{'error': '只能操作自己的片单'}
+
+44 POST /lists/1/items -> 201
+{'message': '已加入片单'}
+
+45 POST /lists/1/items -> 409
+{'error': '记录已存在，请勿重复提交'}
+
+46 POST /lists/1/items -> 201
+{'message': '已加入片单'}
+
+47 GET /lists?user_id=4 -> 200
+{'lists': [{'created_at': 'Wed, 16 Dec 2026 15:18:42 GMT', 'description': '经典电影', 'id': 1, 'name': '周末重看', 'nickname': '测试用户A', 'user_id': 4}]}
+
+48 GET /lists/1 -> 200
+{'created_at': 'Wed, 16 Dec 2026 15:18:42 GMT', 'description': '经典电影', 'id': 1, 'items': [{'movie_id': 1, 'note': '推荐给朋友', 'release_year': 1994, 'title': '肖申克的救赎'}, {'movie_id': 2, 'note': '推荐给朋友', 'release_year': 1993, 'title': '霸王别姬'}], 'name': '周末重看', 'nickname': '测试用户A', 'user_id': 4}
+
+49 DELETE /lists/1 -> 403
+{'error': '只能操作自己的片单'}
+
+50 DELETE /lists/1/items/1 -> 403
+{'error': '只能操作自己的片单'}
+
+51 GET /me/records -> 200
+{'lists': [{'created_at': 'Wed, 16 Dec 2026 15:18:42 GMT', 'description': '经典电影', 'id': 1, 'name': '周末重看'}], 'reviews': [{'content': '修改后的短评', 'created_at': 'Wed, 16 Dec 2026 15:18:41 GMT', 'id': 9, 'movie_id': 1, 'rating': 2, 'title': '肖申克的救赎'}], 'statuses': [{'movie_id': 1, 'status': '看过', 'title': '肖申克的救赎', 'updated_at': 'Wed, 16 Dec 2026 15:18:42 GMT'}], 'user_id': 4}
+
+52 GET /movies?sort=rating -> 200
+{'has_more': False, 'limit': 20, 'movies': [{'avg_rating': 5.0, 'director': '陈凯歌', 'id': 2, 'rating_count': 1, 'release_year': 1993, 'title': '霸王别姬'}, {'avg_rating': 5.0, 'director': '宫崎骏', 'id': 26, 'rating_count': 1, 'release_year': 1988, 'title': '龙猫'}, {'avg_rating': 5.0, 'director': '李安', 'id': 50, 'rating_count': 1, 'release_year': 1994, 'title': '饮食男女'}, {'avg_rating': 4.0, 'director': '宫崎骏', 'id': 5, 'rating_count': 1, 'release_year': 2001, 'title': '千与千寻'}, {'avg_rating': 4.0, 'director': '西德尼·吕美特', 'id': 36, 'rating_count': 1, 'release_year': 1957, 'title': '十二怒汉'}, {'avg_rating': 3.67, 'director': '弗兰克·德拉邦特', 'id': 1, 'rating_count': 3, 'release_year': 1994, 'title': '肖申克的救赎'}, {'avg_rating': 3.0, 'director': '克里斯托弗·诺兰', 'id': 6, 'rating_count': 1, 'release_year': 2014, 'title': '星际穿越'}], 'page': 1}
+
+53 GET /feed/activities -> 200
+{'activities': [{'action_type': '创建了片单', 'content': None, 'created_at': 'Wed, 16 Dec 2026 15:18:42 GMT', 'id': 14, 'movie_id': None, 'nickname': '测试用户A', 'rating': None, 'title': None, 'user_id': 4}, {'action_type': '标记为看过', 'content': None, 'created_at': 'Wed, 16 Dec 2026 15:18:42 GMT', 'id': 13, 'movie_id': 1, 'nickname': '测试用户A', 'rating': None, 'title': '肖申克的救赎', 'user_id': 4}, {'action_type': '标记为在看', 'content': None, 'created_at': 'Wed, 16 Dec 2026 15:18:42 GMT', 'id': 12, 'movie_id': 1, 'nickname': '测试用户A', 'rating': None, 'title': '肖申克的救赎', 'user_id': 4}, {'action_type': '标记为想看', 'content': None, 'created_at': 'Wed, 16 Dec 2026 15:18:42 GMT', 'id': 11, 'movie_id': 1, 'nickname': '测试用户A', 'rating': None, 'title': '肖申克的救赎', 'user_id': 4}, {'action_type': '修改了短评', 'content': '修改后的短评', 'created_at': 'Wed, 16 Dec 2026 15:18:41 GMT', 'id': 10, 'movie_id': 1, 'nickname': '测试用户A', 'rating': 2, 'title': '肖申克的救赎', 'user_id': 4}, {'action_type': '发表了短评', 'content': '修改后的短评', 'created_at': 'Wed, 16 Dec 2026 15:18:41 GMT', 'id': 9, 'movie_id': 1, 'nickname': '测试用户A', 'rating': 2, 'title': '肖申克的救赎', 'user_id': 4}]}
+
+54 DELETE /lists/1/items/1 -> 200
+{'message': '已移除电影'}
+
+55 GET /lists/1 -> 200
+{'created_at': 'Wed, 16 Dec 2026 15:18:42 GMT', 'description': '经典电影', 'id': 1, 'items': [{'movie_id': 2, 'note': '推荐给朋友', 'release_year': 1993, 'title': '霸王别姬'}], 'name': '周末重看', 'nickname': '测试用户A', 'user_id': 4}
+
+56 DELETE /lists/1 -> 200
+{'message': '片单已删除'}
+
+57 GET /lists/1 -> 404
+{'error': '片单不存在'}
+
+58 DELETE /reviews/9 -> 200
+{'message': '删除了短评', 'review_id': 9}
+
+59 GET /movies/1/rating_distribution -> 200
+{'avg_rating': 4.5, 'distribution': {'1': 0, '2': 0, '3': 0, '4': 1, '5': 1}, 'movie_id': 1, 'rating_count': 2}
+
+60 GET /feed/activities -> 200
+{'activities': [{'action_type': '删除了短评', 'content': None, 'created_at': 'Wed, 16 Dec 2026 15:18:43 GMT', 'id': 15, 'movie_id': 1, 'nickname': '测试用户A', 'rating': None, 'title': '肖申克的救赎', 'user_id': 4}, {'action_type': '创建了片单', 'content': None, 'created_at': 'Wed, 16 Dec 2026 15:18:42 GMT', 'id': 14, 'movie_id': None, 'nickname': '测试用户A', 'rating': None, 'title': None, 'user_id': 4}, {'action_type': '标记为看过', 'content': None, 'created_at': 'Wed, 16 Dec 2026 15:18:42 GMT', 'id': 13, 'movie_id': 1, 'nickname': '测试用户A', 'rating': None, 'title': '肖申克的救赎', 'user_id': 4}, {'action_type': '标记为在看', 'content': None, 'created_at': 'Wed, 16 Dec 2026 15:18:42 GMT', 'id': 12, 'movie_id': 1, 'nickname': '测试用户A', 'rating': None, 'title': '肖申克的救赎', 'user_id': 4}, {'action_type': '标记为想看', 'content': None, 'created_at': 'Wed, 16 Dec 2026 15:18:42 GMT', 'id': 11, 'movie_id': 1, 'nickname': '测试用户A', 'rating': None, 'title': '肖申克的救赎', 'user_id': 4}, {'action_type': '修改了短评', 'content': None, 'created_at': 'Wed, 16 Dec 2026 15:18:41 GMT', 'id': 10, 'movie_id': 1, 'nickname': '测试用户A', 'rating': None, 'title': '肖申克的救赎', 'user_id': 4}, {'action_type': '发表了短评', 'content': None, 'created_at': 'Wed, 16 Dec 2026 15:18:41 GMT', 'id': 9, 'movie_id': 1, 'nickname': '测试用户A', 'rating': None, 'title': '肖申克的救赎', 'user_id': 4}]}
+
+61 DELETE /follows/4 -> 200
+{'message': '已取消关注'}
+
+62 GET /feed/activities -> 200
+{'activities': []}
+
+63 POST /logout -> 200
+{'message': '登出成功'}
+
+64 POST /logout -> 200
+{'message': '登出成功'}
+
+全部通过，共 64 次 HTTP 请求，电影 50 部。

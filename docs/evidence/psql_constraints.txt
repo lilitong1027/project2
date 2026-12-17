@@ -1,0 +1,96 @@
+INSERT INTO reviews (user_id, movie_id, rating) VALUES (1, 2, 6);
+ERROR:  23514: new row for relation "reviews" violates check constraint "reviews_rating_check"
+DETAIL:  Failing row contains (11, 1, 2, 6, null, 2026-12-16 23:18:55.947542+08).
+SCHEMA NAME:  public
+TABLE NAME:  reviews
+CONSTRAINT NAME:  reviews_rating_check
+LOCATION:  ExecConstraints, execMain.c:2095
+
+INSERT INTO reviews (user_id, movie_id, rating) VALUES (1, 1, 4);
+ERROR:  23505: duplicate key value violates unique constraint "reviews_user_id_movie_id_key"
+DETAIL:  Key (user_id, movie_id)=(1, 1) already exists.
+SCHEMA NAME:  public
+TABLE NAME:  reviews
+CONSTRAINT NAME:  reviews_user_id_movie_id_key
+LOCATION:  _bt_check_unique, nbtinsert.c:673
+
+INSERT INTO follows (follower_id, followee_id) VALUES (1, 1);
+ERROR:  23514: new row for relation "follows" violates check constraint "follows_check"
+DETAIL:  Failing row contains (1, 1, 2026-12-16 23:18:56.138141+08).
+SCHEMA NAME:  public
+TABLE NAME:  follows
+CONSTRAINT NAME:  follows_check
+LOCATION:  ExecConstraints, execMain.c:2095
+
+INSERT INTO reviews (user_id, movie_id, rating) VALUES (NULL, 2, 3);
+ERROR:  23502: null value in column "user_id" of relation "reviews" violates not-null constraint
+DETAIL:  Failing row contains (13, null, 2, 3, null, 2026-12-16 23:18:56.231556+08).
+SCHEMA NAME:  public
+TABLE NAME:  reviews
+COLUMN NAME:  user_id
+LOCATION:  ExecConstraints, execMain.c:2044
+
+INSERT INTO reviews (user_id, movie_id, rating) VALUES (1, NULL, 3);
+ERROR:  23502: null value in column "movie_id" of relation "reviews" violates not-null constraint
+DETAIL:  Failing row contains (14, 1, null, 3, null, 2026-12-16 23:18:56.730301+08).
+SCHEMA NAME:  public
+TABLE NAME:  reviews
+COLUMN NAME:  movie_id
+LOCATION:  ExecConstraints, execMain.c:2044
+
+INSERT INTO lists (user_id, name) VALUES (NULL, 'demo');
+ERROR:  23502: null value in column "user_id" of relation "lists" violates not-null constraint
+DETAIL:  Failing row contains (2, null, demo, null, 2026-12-16 23:18:56.926994+08).
+SCHEMA NAME:  public
+TABLE NAME:  lists
+COLUMN NAME:  user_id
+LOCATION:  ExecConstraints, execMain.c:2044
+
+INSERT INTO activities (user_id, action_type) VALUES (NULL, 'demo');
+ERROR:  23502: null value in column "user_id" of relation "activities" violates not-null constraint
+DETAIL:  Failing row contains (16, null, demo, null, 2026-12-16 23:18:57.019553+08).
+SCHEMA NAME:  public
+TABLE NAME:  activities
+COLUMN NAME:  user_id
+LOCATION:  ExecConstraints, execMain.c:2044
+
+UPDATE movies SET avg_rating=NULL WHERE id=1;
+ERROR:  23502: null value in column "avg_rating" of relation "movies" violates not-null constraint
+DETAIL:  Failing row contains (1, 肖申克的救赎, 1994, 弗兰克·德拉邦特, 银行家安迪在狱中结识瑞德，用多年筹划为自己..., 9.7, null, 2).
+SCHEMA NAME:  public
+TABLE NAME:  movies
+COLUMN NAME:  avg_rating
+LOCATION:  ExecConstraints, execMain.c:2044
+
+UPDATE movies SET rating_count=NULL WHERE id=1;
+ERROR:  23502: null value in column "rating_count" of relation "movies" violates not-null constraint
+DETAIL:  Failing row contains (1, 肖申克的救赎, 1994, 弗兰克·德拉邦特, 银行家安迪在狱中结识瑞德，用多年筹划为自己..., 9.7, 4.50, null).
+SCHEMA NAME:  public
+TABLE NAME:  movies
+COLUMN NAME:  rating_count
+LOCATION:  ExecConstraints, execMain.c:2044
+
+UPDATE movies SET avg_rating=-0.01 WHERE id=1;
+ERROR:  23514: new row for relation "movies" violates check constraint "movies_avg_rating_check"
+DETAIL:  Failing row contains (1, 肖申克的救赎, 1994, 弗兰克·德拉邦特, 银行家安迪在狱中结识瑞德，用多年筹划为自己..., 9.7, -0.01, 2).
+SCHEMA NAME:  public
+TABLE NAME:  movies
+CONSTRAINT NAME:  movies_avg_rating_check
+LOCATION:  ExecConstraints, execMain.c:2095
+
+UPDATE movies SET avg_rating=5.01 WHERE id=1;
+ERROR:  23514: new row for relation "movies" violates check constraint "movies_avg_rating_check"
+DETAIL:  Failing row contains (1, 肖申克的救赎, 1994, 弗兰克·德拉邦特, 银行家安迪在狱中结识瑞德，用多年筹划为自己..., 9.7, 5.01, 2).
+SCHEMA NAME:  public
+TABLE NAME:  movies
+CONSTRAINT NAME:  movies_avg_rating_check
+LOCATION:  ExecConstraints, execMain.c:2095
+
+UPDATE movies SET rating_count=-1 WHERE id=1;
+ERROR:  23514: new row for relation "movies" violates check constraint "movies_rating_count_check"
+DETAIL:  Failing row contains (1, 肖申克的救赎, 1994, 弗兰克·德拉邦特, 银行家安迪在狱中结识瑞德，用多年筹划为自己..., 9.7, 4.50, -1).
+SCHEMA NAME:  public
+TABLE NAME:  movies
+CONSTRAINT NAME:  movies_rating_count_check
+LOCATION:  ExecConstraints, execMain.c:2095
+

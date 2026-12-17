@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>豆瓣电影 · 电影评分</title>
+  <style>
+    body { margin: 0 auto; padding: 24px 16px; max-width: 800px; font: 16px/1.6 system-ui, sans-serif; color: #24332e; }
+    header, form, article { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    header, article { justify-content: space-between; }
+    h1 { font-size: 24px; color: #08764c; margin: 0; }
+    h2 { margin: 32px 0 0; font-size: 20px; }
+    p { color: #596961; margin: 4px 0; font-size: 14px; }
+    input, button { font: inherit; padding: 6px 10px; border: 1px solid #ccd8d1; border-radius: 6px; }
+    input { width: 128px; }
+    input[type=number] { width: 48px; }
+    button { background: #08764c; border-color: #08764c; color: white; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: wait; }
+    article { padding: 16px 0; border-bottom: 1px solid #e0e7e3; }
+    article div { flex: 1 1 240px; overflow-wrap: anywhere; }
+    strong { color: #a35e00; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>豆瓣电影</h1>
+    <form id="login">
+      <input name="username" placeholder="用户名" aria-label="用户名" autocomplete="username" required>
+      <input name="password" type="password" placeholder="密码" aria-label="密码" autocomplete="current-password" required>
+      <button>登录</button>
+      <button type="button" id="logout" hidden>退出登录</button>
+    </form>
+  </header>
+  <main>
+    <h2>电影列表</h2>
+    <p>请选择 1 至 5 分。打分会同时发布一条短评，例如“评分：5/5”。</p>
+    <section id="movies" aria-live="polite">正在加载电影…</section>
+  </main>
+
+  <script>
+    const API = 'http://127.0.0.1:5000/api';
+    const login = document.querySelector('#login');
+    const movies = document.querySelector('#movies');
+    const logout = document.querySelector('#logout');
+    logout.hidden = !localStorage.getItem('token');
+    logout.onclick = async () => {
+      const token = localStorage.getItem('token');
+      try {
+        if (token) await request('/logout', {}, token);
+      } catch (error) {
+        console.warn(error.message);
+      } finally {
+        localStorage.removeItem('token');
+        logout.hidden = true;
+        login.reset();
+        alert('已退出登录');
+      }
+    };
+
+    async function request(path, body, token) {
+      const headers = {};
+      if (body) headers['Content-Type'] = 'application/json';
+      if (token) headers.Authorization = 'Bearer ' + token;
+      const response = await fetch(API + path, {
+        method: body ? 'POST' : 'GET',
+        headers,
+        body: JSON.stringify(body)
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        if (response.status === 401 && token === localStorage.getItem('token')) {
+          localStorage.removeItem('token');
+          logout.hidden = true;
+        }
+        throw new Error(data.error || '请求失败');
+      }
+      return data;
+    }
+
+    login.onsubmit = async event => {
+      event.preventDefault();
+      const button = login.querySelector('button');
+      button.disabled = true;
+      try {
+        const data = await request('/login', Object.fromEntries(new FormData(login)));
+        localStorage.setItem('token', data.token);
+        logout.hidden = false;
+        login.reset();
+        alert('登录成功');
+      } catch (error) {
+        alert(error.message);
+      } finally {
+        button.disabled = false;
+      }
+    };
+
+    function movieRow(movie) {
+      const row = document.createElement('article');
+      row.innerHTML = `
+        <div><b></b><p></p></div>
+        <strong></strong>
+        <form>
+          <input type="number" min="1" max="5" step="1" value="5" required aria-label="我的评分">
+          <button>打分</button>
+        </form>`;
+      row.querySelector('b').textContent = movie.title;
+      row.querySelector('p').textContent = '导演：' + (movie.director || '未知');
+      row.querySelector('strong').textContent = '平均分：' + (movie.avg_rating ?? '暂无');
+      row.querySelector('form').onsubmit = async event => {
+        event.preventDefault();
+        const token = localStorage.getItem('token');
+        if (!token) {
+          alert('请先登录');
+          login.elements.username.focus();
+          return;
+        }
+        const rating = row.querySelector('input').valueAsNumber;
+        const button = row.querySelector('button');
+        button.disabled = true;
+        try {
+          await request('/reviews', {
+            movie_id: movie.id,
+            rating,
+            content: `评分：${rating}/5`
+          }, token);
+          alert('打分成功');
+          await loadMovies();
+        } catch (error) {
+          alert(error.message);
+        } finally {
+          button.disabled = false;
+        }
+      };
+      return row;
+    }
+
+    async function loadMovies() {
+      try {
+        const data = await request('/movies');
+        movies.replaceChildren(...data.movies.map(movieRow));
+        if (!data.movies.length) movies.textContent = '暂无电影';
+      } catch (error) {
+        movies.textContent = '电影加载失败，请检查 Flask 服务和跨域配置。' + error.message;
+      }
+    }
+
+    loadMovies();
+  </script>
+</body>
+</html>
